@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>班级树洞 · 把心里话丢进来</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 背景装饰光斑（纯 CSS，不依赖图片） -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <div class="brand">
+                <span class="brand-mark">🌳</span>
+                <div class="brand-text">
+                    <h1>班级树洞</h1>
+                    <p class="subtitle">把心里话丢进来，我们替你保管</p>
+                </div>
+            </div>
+            <div class="nav-stats">
+                <div class="stat"><strong id="statTotal">0</strong><span>条留言</span></div>
+                <div class="divider"></div>
+                <div class="stat"><strong id="statLikes">0</strong><span>次点赞</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 发布区 -->
+        <section class="composer">
+            <h2 class="card-title">📝 写一条留言</h2>
+
+            <div class="field">
+                <label for="authorInput">昵称</label>
+                <input id="authorInput" type="text" maxlength="12" placeholder="给自己起个名字，比如：一只小松鼠">
+                <p class="field-error" id="authorError"></p>
+            </div>
+
+            <div class="field">
+                <label for="msgInput">留言内容</label>
+                <textarea id="msgInput" maxlength="200" placeholder="想说什么都可以，不用留真名～"></textarea>
+                <div class="field-foot">
+                    <p class="field-error" id="contentError"></p>
+                    <span id="charCount" class="char-count">0/200</span>
+                </div>
+            </div>
+
+            <div class="composer-actions">
+                <p class="hint">💡 发布后会显示这条留言来自哪个省份（只显示省份，不公开完整 IP）</p>
+                <button id="sendBtn" class="btn-primary" type="button">投进树洞 🕳️</button>
+            </div>
+        </section>
+
+        <!-- 列表区 -->
+        <section class="message-area">
+            <div class="list-header">
+                <h2>树洞回音</h2>
+                <span class="refresh-tip">列表实时读取数据库</span>
+            </div>
+
+            <!-- 省份分布 -->
+            <div class="province-board" id="provinceBoard"></div>
+
+            <ul id="msgList" class="message-list"></ul>
+            <p class="empty-state" id="emptyState" hidden>树洞还空着，来做第一个留言的人吧 🌱</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>《Web 开发技术》课程实践 · 树洞 V2.0 · 匿名留言板</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

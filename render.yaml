@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: treehole-249210102
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
