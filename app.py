@@ -26,6 +26,8 @@ from pathlib import Path
 
 from flask import Flask, g, jsonify, redirect, request, send_from_directory
 
+import ipdb
+
 
 STUDENT_ID = "249210102"
 # ======================================================================
@@ -97,20 +99,21 @@ def lookup_province(ip: str) -> str:
     if ip in _PROVINCE_CACHE:
         return _PROVINCE_CACHE[ip]
 
-    province = "未知"
+    # 优先使用项目自带的离线 IP 库（无需外网，云端免费主机也能准确解析省份）
+    province = ipdb.lookup_offline(ip)
 
-    # 方案一：太平洋电脑网 IP 库（国内可访问，返回 gbk）
-    try:
-        url = "https://whois.pconline.com.cn/ipJson.jsp?json=true&ip=" + urllib.parse.quote(ip)
-        text = _http_get(url).decode("gbk", errors="ignore")
-        match = re.search(r'"pro"\s*:\s*"([^"]*)"', text)
-        if match and match.group(1).strip():
-            province = match.group(1).strip()
-    except Exception:
-        pass
+    # 离线库未命中时再尝试在线接口（兼容 IPv6 与最新 IP 段）
+    if not province:
+        try:
+            url = "https://whois.pconline.com.cn/ipJson.jsp?json=true&ip=" + urllib.parse.quote(ip)
+            text = _http_get(url).decode("gbk", errors="ignore")
+            match = re.search(r'"pro"\s*:\s*"([^"]*)"', text)
+            if match and match.group(1).strip():
+                province = match.group(1).strip()
+        except Exception:
+            pass
 
-    # 方案二：ip-api.com（备用
-    if province == "未知":
+    if not province:
         try:
             url = f"http://ip-api.com/json/{ip}?lang=zh-CN&fields=status,regionName"
             data = json.loads(_http_get(url).decode("utf-8", "ignore"))
@@ -119,8 +122,8 @@ def lookup_province(ip: str) -> str:
         except Exception:
             pass
 
-    _PROVINCE_CACHE[ip] = province
-    return province
+    _PROVINCE_CACHE[ip] = province or "未知"
+    return _PROVINCE_CACHE[ip]
 
 
 def client_ip() -> str:
